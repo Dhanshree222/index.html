@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Interview Assistant</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f7f6;
+    text-align:center;
+    padding:50px;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    display:inline-block;
+    box-shadow:0 4px 10px gray;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+h2{
+    color:#333;
+}
+
+#question{
+    margin-top:20px;
+    color:#444;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🤖 AI Resume Interview Assistant</h2>
+
+<p>Upload your Resume PDF</p>
+
+<input type="file" id="resume" accept=".pdf">
+
+<br><br>
+
+<button onclick="startInterview()">Start Interview</button>
+
+<h3 id="question">
+Your interview question will appear here...
+</h3>
+
+</div>
+
+
+<script>
+
+function startInterview(){
+
+let file = document.getElementById("resume");
+
+if(file.files.length === 0){
+
+alert("Please upload your resume PDF");
+
+return;
+
+}
+
+
+document.getElementById("question").innerHTML =
+"⏳ AI is analysing your resume...";
+
+
+setTimeout(function(){
+
+document.getElementById("question").innerHTML =
+"💬 Interview Question: Explain your final year project and your role in it.";
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
